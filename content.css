@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap');
+
+/* Main Floating Container */
+.ttd-autofill-widget {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  width: 280px !important;
+  background: #ffffff !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05) !important;
+  z-index: 2147483647 !important; /* Max z-index to stay on top of everything */
+  font-family: 'Josefin Sans', sans-serif !important;
+  color: #2a2a2a !important;
+  overflow: hidden !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  user-select: none !important;
+}
+
+/* Collapsed State */
+.ttd-autofill-widget.ttd-collapsed {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50% !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  cursor: pointer !important;
+  background: #2a2a2a !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3) !important;
+}
+
+.ttd-autofill-widget.ttd-collapsed:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* Header */
+.ttd-autofill-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 14px !important;
+  background: #f5f5f5 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ttd-autofill-logo-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.ttd-autofill-logo-icon {
+  width: 20px !important;
+  height: 20px !important;
+  color: #2a2a2a !important;
+}
+
+.ttd-autofill-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  color: #2a2a2a !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ttd-autofill-toggle-btn {
+  background: none !important;
+  border: none !important;
+  color: #666666 !important;
+  cursor: pointer !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.ttd-autofill-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #2a2a2a !important;
+}
+
+.ttd-autofill-toggle-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  transition: transform 0.3s ease !important;
+}
+
+.ttd-collapsed .ttd-autofill-toggle-btn svg {
+  transform: rotate(180deg) !important;
+}
+
+/* Floating Icon for Collapsed Mode */
+.ttd-autofill-collapsed-trigger {
+  display: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #2a2a2a !important;
+}
+
+.ttd-collapsed .ttd-autofill-collapsed-trigger {
+  display: flex !important;
+}
+
+.ttd-collapsed .ttd-autofill-body,
+.ttd-collapsed .ttd-autofill-header {
+  display: none !important;
+}
+
+/* Body */
+.ttd-autofill-body {
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+/* Pilgrim Profile List in Widget */
+.ttd-autofill-pilgrims-section {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.ttd-autofill-section-title {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #666666 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-bottom: 2px !important;
+}
+
+.ttd-autofill-list {
+  max-height: 120px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding-right: 2px !important;
+}
+
+.ttd-autofill-list::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+.ttd-autofill-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 2px !important;
+}
+
+.ttd-autofill-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #fafafa !important;
+  border: 1px solid #e4e4e4 !important;
+  border-radius: 6px !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+}
+
+.ttd-autofill-row-order {
+  font-size: 9px !important;
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #2a2a2a !important;
+  padding: 1px 4px !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+}
+
+.ttd-autofill-row-name {
+  font-weight: 500 !important;
+  color: #2a2a2a !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  flex: 1 !important;
+}
+
+.ttd-autofill-row-meta {
+  color: #666666 !important;
+}
+
+/* Button */
+.ttd-autofill-execute-btn {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2) !important;
+  transition: all 0.2s ease !important;
+  width: 100% !important;
+}
+
+.ttd-autofill-execute-btn:hover {
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.ttd-autofill-execute-btn:active {
+  transform: translateY(0) !important;
+}
+
+.ttd-autofill-btn-icon {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2.5 !important;
+}
+
+/* Status Messages in Widget */
+.ttd-autofill-status {
+  font-size: 10px !important;
+  color: #666666 !important;
+  text-align: center !important;
+}
+
+.ttd-autofill-status.ttd-success {
+  color: #2a2a2a !important;
+}
+
+.ttd-autofill-status.ttd-error {
+  color: #8a1c1c !important;
+}
+
+/* Field Highlight Effects (Flash on Autofill) */
+.ttd-field-highlight {
+  transition: outline 0.1s ease, box-shadow 0.1s ease !important;
+  outline: 2px solid #2a2a2a !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5) !important;
+}
+
+.ttd-field-flash {
+  animation: ttd-flash-anim 1s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+@keyframes ttd-flash-anim {
+  0% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.6) !important;
+    border-color: #10b981 !important;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0) !important;
+  }
+}

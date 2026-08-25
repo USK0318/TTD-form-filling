@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TTD Autofill Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <img src="logo.svg" alt="" class="logo-icon">
+        <div class="logo-text">
+          <h1>TTD Autofill</h1>
+          <span>Secure local assistant</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-tabs">
+      <button class="tab-btn active" data-tab="tab-pilgrims">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+          class="tab-icon">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A11.386 11.386 0 0110.089 20M3 11.625a3.007 3.007 0 01-3-3m3 3a3.007 3.007 0 003-3m-3 3v8.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125v-8.25m-9.75 0V9a3 3 0 00-3-3m0 0h9.75a3 3 0 003-3m-12.75 3h12.75" />
+        </svg>
+        Pilgrims
+      </button>
+      <button class="tab-btn" data-tab="tab-general">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+          class="tab-icon">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+        </svg>
+        General Details
+      </button>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="app-content">
+      <!-- Section 1: Pilgrims List -->
+      <section id="tab-pilgrims" class="tab-content active">
+        <div class="content-header">
+          <h2>Pilgrim Profiles</h2>
+          <button id="btn-add-pilgrim" class="btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="btn-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Add Pilgrim
+          </button>
+        </div>
+        <!-- <p class="subtitle">Select and arrange order. Details will autofill in this exact order.</p> -->
+
+        <!-- Empty State -->
+        <div id="pilgrims-empty" class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="empty-icon">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+          </svg>
+          <p>No pilgrims added yet.</p>
+          <button id="btn-empty-add" class="btn-secondary">Add Your First Pilgrim</button>
+        </div>
+
+        <!-- Pilgrims List Container -->
+        <div id="pilgrims-list" class="scroll-container">
+          <!-- Dynamically populated cards will go here -->
+        </div>
+      </section>
+
+      <!-- Section 2: General Details Form -->
+      <section id="tab-general" class="tab-content">
+        <form id="form-general" class="details-form">
+          <div class="form-group">
+            <label for="gen-email">Email Address <span class="required">*</span></label>
+            <input type="email" id="gen-email" name="email" placeholder="e.g. name@example.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gen-city">City <span class="required">*</span></label>
+              <input type="text" id="gen-city" name="city" placeholder="e.g. Hyderabad" required>
+            </div>
+            <div class="form-group">
+              <label for="gen-state">State <span class="required">*</span></label>
+              <input type="text" id="gen-state" name="state" placeholder="e.g. Telangana" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gen-country">Country <span class="required">*</span></label>
+              <input type="text" id="gen-country" name="country" placeholder="e.g. India" required>
+            </div>
+            <div class="form-group">
+              <label for="gen-pincode">Pincode <span class="required">*</span></label>
+              <input type="text" id="gen-pincode" name="pincode" placeholder="e.g. 500080" required pattern="[0-9]{6}">
+            </div>
+          </div>
+          <button type="submit" id="btn-save-general" class="btn-submit">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="btn-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            Save General Details
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Slide-up Pilgrim Form Drawer -->
+    <div id="drawer-container" class="drawer-overlay">
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3 id="drawer-title">Add Pilgrim</h3>
+          <button id="btn-close-drawer" class="btn-close">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="close-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <form id="form-pilgrim" class="drawer-form">
+          <input type="hidden" id="pilgrim-id" name="id">
+
+          <div class="form-group">
+            <label for="pilgrim-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="pilgrim-name" name="name" placeholder="Name as in ID proof" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pilgrim-age">Age <span class="required">*</span></label>
+              <input type="number" id="pilgrim-age" name="age" min="1" max="120" placeholder="Age" required>
+            </div>
+            <div class="form-group">
+              <label for="pilgrim-gender">Gender <span class="required">*</span></label>
+              <select id="pilgrim-gender" name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Transgender">Transgender</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pilgrim-id-type">Photo ID Proof <span class="required">*</span></label>
+            <select id="pilgrim-id-type" name="idType" required>
+              <option value="" disabled selected>Select Photo ID Type</option>
+              <option value="Aadhaar Card">Aadhaar Card</option>
+              <option value="PAN Card">PAN Card</option>
+              <option value="Passport">Passport</option>
+              <option value="Voter ID">Voter ID</option>
+              <option value="Driving License">Driving License</option>
+              <option value="Ration Card">Ration Card</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pilgrim-id-num">Photo ID Number <span class="required">*</span></label>
+            <input type="text" id="pilgrim-id-num" name="idNum" placeholder="ID Card Number" required>
+          </div>
+
+          <div class="drawer-footer">
+            <button type="button" id="btn-cancel-drawer" class="btn-cancel">Cancel</button>
+            <button type="submit" class="btn-save">Save Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sticky Footer Actions -->
+    <footer class="app-footer">
+      <button id="btn-autofill" class="btn-autofill-main">
+        <span>Autofill Form</span>
+        <span id="selected-count-badge" class="badge">0 selected</span>
+      </button>
+      <div class="developer-tag">developed by U$K</div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast">Details saved successfully!</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
